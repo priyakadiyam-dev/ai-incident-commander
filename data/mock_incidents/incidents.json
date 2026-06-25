@@ -1,0 +1,45 @@
+[
+  {
+    "id": "INC-001",
+    "type": "schema_change",
+    "pipeline": "daily_customer_transactions",
+    "timestamp": "2024-01-15T02:14:00Z",
+    "severity": "HIGH",
+    "description": "Pipeline failed during load phase. Column customer_id type changed from INT to STRING in source system without migration.",
+    "logs": [
+      "2024-01-15 02:14:01 ERROR - Schema validation failed: customer_id expected INT got STRING",
+      "2024-01-15 02:14:02 ERROR - Load aborted: type mismatch on column customer_id",
+      "2024-01-15 02:14:03 INFO - Pipeline daily_customer_transactions marked as FAILED",
+      "2024-01-15 02:14:04 INFO - Downstream pipelines paused: sales_summary, customer_360"
+    ]
+  },
+  {
+    "id": "INC-002",
+    "type": "data_quality",
+    "pipeline": "daily_sales_metrics",
+    "timestamp": "2024-01-16T06:45:00Z",
+    "severity": "HIGH",
+    "description": "Null rate on transaction_amount spiked from 0.2% to 34% during morning load.",
+    "logs": [
+      "2024-01-16 06:45:11 WARNING - Null rate threshold exceeded on column transaction_amount",
+      "2024-01-16 06:45:12 ERROR - Data quality check failed: null_rate=0.34 threshold=0.05",
+      "2024-01-16 06:45:13 ERROR - Pipeline daily_sales_metrics halted at quality gate",
+      "2024-01-16 06:45:14 INFO - Alert sent to data engineering team"
+    ]
+  },
+  {
+    "id": "INC-003",
+    "type": "pipeline_timeout",
+    "pipeline": "weekly_customer_churn_model",
+    "timestamp": "2024-01-17T03:30:00Z",
+    "severity": "MEDIUM",
+    "description": "Airflow DAG weekly_customer_churn_model exceeded SLA of 120 minutes by 47 minutes.",
+    "logs": [
+      "2024-01-17 03:30:00 INFO - DAG weekly_customer_churn_model started",
+      "2024-01-17 05:17:00 WARNING - SLA breach detected: runtime 107min exceeded limit 60min",
+      "2024-01-17 05:37:00 ERROR - Task feature_engineering timed out after 120 minutes",
+      "2024-01-17 05:37:01 ERROR - DAG marked as FAILED due to timeout",
+      "2024-01-17 05:37:02 INFO - Downstream model serving pipeline blocked"
+    ]
+  }
+]

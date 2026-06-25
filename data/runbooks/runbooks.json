@@ -1,0 +1,20 @@
+[
+  {
+    "id": "RB-001",
+    "title": "Schema Change Incident Response",
+    "incident_type": "schema_change",
+    "content": "When a schema change incident occurs: 1. Immediately pause all downstream pipelines to prevent data corruption. 2. Run schema validation script to identify exact column changes. 3. Compare source and target schema definitions. 4. Apply migration script to update target schema. 5. Validate data types match between source and target. 6. Resume pipeline with backfill flag for failed period. 7. Notify all downstream data consumers of the delay. 8. Document schema change in data catalog."
+  },
+  {
+    "id": "RB-002",
+    "title": "Data Quality Incident Response",
+    "incident_type": "data_quality",
+    "content": "When a data quality incident occurs: 1. Halt pipeline at quality gate immediately. 2. Identify which columns have quality issues using profiling report. 3. Check source system for data anomalies or upstream changes. 4. Compare current data profile with historical baseline. 5. Determine if issue is in source data or transformation logic. 6. Fix transformation logic or quarantine bad source records. 7. Re-run data quality checks to confirm resolution. 8. Resume pipeline and monitor for recurrence. 9. Update quality thresholds if baseline has legitimately changed."
+  },
+  {
+    "id": "RB-003",
+    "title": "Pipeline Timeout Incident Response",
+    "incident_type": "pipeline_timeout",
+    "content": "When a pipeline timeout occurs: 1. Identify which task in the DAG caused the timeout. 2. Check resource utilization during the failed run. 3. Review query execution plans for slow queries. 4. Check for data volume spikes that may have caused slowdown. 5. Optimize slow queries or increase resource allocation temporarily. 6. Restart failed task with increased timeout threshold. 7. Monitor execution time closely during retry. 8. If issue persists escalate to infrastructure team. 9. Document root cause and update SLA thresholds if needed."
+  }
+]
