@@ -1,3 +1,4 @@
+# Log Analysis Agent - Detects errors and anomalies in pipeline logs
 import json
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
